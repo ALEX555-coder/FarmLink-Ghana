@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">	
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarmLink Ghana - Connecting Farmers to Markets</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial}
+body{background:#f6fbf7;color:#123524;min-height:100vh;display:flex;flex-direction:column}
+header{background:#123524;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:8px;border-bottom:4px solid #F2B84B}
+header a{color:#fff;text-decoration:none;margin:0 6px;font-weight:600;font-size:14px;cursor:pointer}
+.logo{font-size:22px;font-weight:800}.logo span{color:#F2B84B}
+.logo .flag-dots{display:inline-flex;position:relative;vertical-align:middle;margin-right:8px;width:30px;height:20px;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.25);flex-direction:column}
+.flag-dots i{display:block;width:30px;height:7px}.flag-dots i:nth-child(1){background:#CE1126}.flag-dots i:nth-child(2){background:#FCD116}.flag-dots i:nth-child(3){background:#006B3F}.flag-dots:after{content:"★";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#000;font-size:9px;line-height:1}
+.btn{background:#1F7A45;color:#fff;border:0;padding:13px 22px;border-radius:10px;cursor:pointer;font-weight:800;letter-spacing:.2px;box-shadow:0 8px 22px rgba(0,0,0,.16);transition:.2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:#FCD116;color:#123524}.btn-outline{background:#fff;color:#123524;border:2px solid #1F7A45}.btn-small{padding:7px 12px;font-size:13px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(12,44,29,.94) 0%,rgba(18,53,36,.82) 58%,rgba(206,17,38,.34) 100%),url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1400');background-size:cover;background-position:center;color:#fff;padding:64px 20px;text-align:center;min-height:calc(100vh - 126px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#CE1126 0 33.33%,#FCD116 33.33% 66.66%,#006B3F 66.66% 100%);opacity:.12}
+.hero:after{content:"★";position:absolute;left:50%;top:35px;transform:translateX(-50%);color:#000;font-size:28px;text-shadow:0 2px 12px rgba(252,209,22,.55)}
+.hero-content{position:relative;z-index:2;max-width:820px}.ghana-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:800;letter-spacing:1.5px;margin-bottom:18px}.ghana-badge span{color:#000;-webkit-text-stroke:.3px #FCD116;font-size:18px}
+.hero h1{font-size:48px;line-height:1.08;max-width:800px;text-shadow:0 4px 24px rgba(0,0,0,.28)}
+.hero h1 em{color:#FCD116;font-style:normal}.hero p{margin:18px auto 24px;max-width:650px;font-size:17px;line-height:1.65}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.hero-metrics{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}.metric{min-width:150px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}.metric b{display:block;color:#FCD116;font-size:18px}.metric span{font-size:12px}
+.wrap{max-width:1400px;margin:auto;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(18,53,36,.06);box-shadow:0 10px 30px rgba(18,53,36,.10);transition:.22s ease}.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(18,53,36,.16)}
+.card img{width:100%;height:210px;object-fit:cover;object-position:center;background:#eef3ef}.card-body{padding:16px}
+.price{color:#1F7A45;font-weight:800;font-size:18px}.muted{color:#666;font-size:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0}
+.box{background:#fff;padding:18px;border-radius:16px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.badge{background:#F2B84B;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.hidden{display:none}.center{text-align:center}
+.stat{background:#123524;color:#fff;padding:16px;border-radius:14px;min-width:140px;flex:1}.stat b{font-size:24px;color:#F2B84B}
+.cat-btn{background:#fff;border:2px solid #1F7A45;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:600}
+.cat-btn.active{background:#1F7A45;color:#fff}
+footer{background:#123524;text-align:center;padding:18px 16px;margin-top:auto;font-size:13px;border-top:8px solid;border-image:linear-gradient(90deg,#CE1126 0 33.33%,#FCD116 33.33% 66.66%,#006B3F 66.66% 100%) 1}
+footer p{font-weight:700;letter-spacing:.2px}.footer-red{color:#ff4d5a}.footer-yellow{color:#FCD116}.footer-green{color:#25c978}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:180px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card img{height:220px}}
+@media(max-width:600px){.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><span class="flag-dots"><i></i><i></i><i></i></span>Farm<span>Link</span> Ghana</div>
+<nav>
+<a onclick="show('home')">Home</a>
+<span id="appLinks" class="hidden">
+<a onclick="show('market')">Marketplace</a>
+<a onclick="show('cart')">🛒 Cart (<span id="cartCount">0</span>)</a>
+<a onclick="show('dash')">Dashboard</a>
+</span>
+<a onclick="show('about')">About</a>
+<span id="authLinks"><a onclick="show('auth')">Login / Register</a></span>
+<a id="logoutLink" class="hidden" onclick="logout()">Logout</a>
+</nav>
+</header>
+
+<!-- HOME / SPLASH -->
+<div id="home">
+<div class="hero">
+<div class="hero-content">
+<div class="ghana-badge"><span>★</span> GHANA @ 70 • ONE PEOPLE, ONE PURPOSE</div>
+<h1>Growing Ghana.<br><em>Connecting Generations.</em></h1>
+<p>FarmLink Ghana empowers our farmers and feeds our future by connecting producers directly to buyers, strengthening trade, and building a more prosperous agricultural economy.</p>
+<div class="hero-actions">
+<button class="btn btn-gold" onclick="show('auth')">Join the FarmLink Movement →</button>
+<button class="btn btn-outline" onclick="show('about')">Discover Our Vision</button>
+</div>
+<div class="hero-metrics">
+<div class="metric"><b>Direct Trade</b><span>No middlemen</span></div>
+<div class="metric"><b>Fair Value</b><span>Transparent pricing</span></div>
+<div class="metric"><b>Nationwide</b><span>Ghanaian farmers first</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MARKETPLACE -->
+<div id="market" class="wrap hidden">
+<h2>Marketplace</h2>
+<div class="flex">
+<input id="search" placeholder="Search tomatoes, yam, maize..." oninput="renderProducts()" style="flex:2">
+<select id="cat" onchange="renderProducts()" style="flex:1"><option value="">All Categories</option><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Tubers</option><option>Legumes</option><option>Livestock and poultry</option><option>Other</option></select>
+<input id="loc" placeholder="Location e.g. Accra" oninput="renderProducts()" style="flex:1">
+</div>
+<div id="products" class="grid" style="margin-top:14px"></div>
+</div>
+
+<!-- AUTH -->
+<div id="auth" class="wrap hidden">
+<div class="box" style="max-width:500px;margin:auto">
+<h2>Welcome to FarmLink Ghana</h2>
+<div class="flex"><button class="btn" onclick="toggleAuth('login')">Login</button><button class="btn btn-gold" onclick="toggleAuth('reg')">Register</button></div>
+<div id="loginBox">
+<input id="l_login" placeholder="Email address or phone number">
+<input id="l_pass" type="password" placeholder="Password">
+<button class="btn" style="width:100%" onclick="login()">Login</button>
+<p class="muted center" style="margin-top:10px">Demo Farmer: 0241234567 / 123456 • Demo Admin: admin@farmlink.com / 123456</p>
+</div>
+<div id="regBox" class="hidden">
+<input id="r_name" placeholder="Full Name">
+<input id="r_email" type="email" placeholder="Email address (optional)">
+<input id="r_phone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Phone number (optional)">
+<p class="muted">Provide at least one: email or phone number.</p>
+<input id="r_loc" placeholder="Location e.g. Madina, Accra">
+<input id="r_pass" type="password" placeholder="Password (min 6)">
+<input id="r_pass2" type="password" placeholder="Confirm Password">
+<select id="r_role"><option value="buyer">I am a Buyer</option><option value="farmer">I am a Farmer</option></select>
+<button class="btn btn-gold" style="width:100%" onclick="register()">Create Account</button>
+</div>
+<p id="authMsg" style="color:#c00;margin-top:10px"></p>
+</div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div id="productModal" class="wrap hidden"><div class="box" id="productDetail"></div><button class="btn btn-outline" onclick="show('market')">← Back to Market</button></div>
+
+<!-- CART -->
+<div id="cart" class="wrap hidden"><h2>Your Cart</h2><div id="cartItems" class="box"></div><div class="box"><b>Total: GH₵ <span id="cartTotal">0</span></b><br><br><button class="btn" onclick="show('checkout')">Proceed to Checkout →</button></div></div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="wrap hidden"><h2>Checkout</h2><div class="box"><input id="c_name" placeholder="Buyer's Name"><input id="c_phone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Phone"><input id="c_loc" placeholder="Delivery Location"><textarea id="c_addr" placeholder="Delivery Address"></textarea><select id="c_pay"><option>Mobile Money</option><option>Cash on Delivery</option><option>Bank Transfer</option></select><p><b>Order Total: GH₵ <span id="checkoutTotal">0</span></b></p><p class="muted">Demo Mode: Mobile Money simulates Paystack. In live version, this connects to Paystack for real MoMo.</p><button class="btn btn-gold" style="width:100%" onclick="placeOrder()">Place Order</button><p id="orderMsg"></p></div></div>
+
+<!-- DASHBOARD -->
+<div id="dash" class="wrap hidden">
+<h2 id="dashTitle">Dashboard</h2><p id="dashUser"></p>
+<div id="adminStats" class="flex hidden"></div>
+<div id="buyerDash"><h3 style="margin-top:14px">My Orders</h3><div id="myOrders"></div></div>
+<div id="farmerDash" class="hidden">
+<h3>Add New Product</h3>
+<div class="box">
+<input id="p_name" placeholder="Product Name e.g. Tomatoes">
+<select id="p_cat"><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Tubers</option><option>Legumes</option><option>Livestock and poultry</option><option>Other</option></select>
+<input id="p_price" type="number" placeholder="Price GH₵">
+<input id="p_unit" placeholder="Unit e.g. per basket">
+<input id="p_qty" type="number" placeholder="Quantity">
+<label class="muted">Product Photo (from phone/PC):</label>
+<input type="file" id="p_img_file" accept="image/*">
+<img id="p_preview" style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none">
+<input type="hidden" id="p_img">
+<textarea id="p_desc" placeholder="Description"></textarea>
+<button class="btn" style="width:100%" onclick="addProduct()">Add Product</button>
+</div>
+<h3>My Listings</h3><div id="myListings"></div>
+<h3>Incoming Orders</h3><div id="farmerOrders"></div>
+</div>
+<div class="box"><h3>My Profile</h3><input id="prof_name" placeholder="Full Name"><input id="prof_phone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Phone"><input id="prof_loc" placeholder="Location"><p class="muted">Account Type: <b id="prof_role"></b></p><button class="btn" onclick="updateProfile()">Update Profile</button></div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="wrap hidden"><div class="box"><h2>About FarmLink Ghana</h2><p style="margin-top:10px">We connect farmers directly to buyers across Ghana, eliminating middlemen, ensuring fair prices and fresh produce for everyone. From Madina to Tamale, Ejura to Akosombo.</p><p style="margin-top:10px"><b>Contact:</b> hello@farmlinkghana.com | Accra, Ghana</p><p><b>Categories:</b> Vegetables, Fruits, Grains, Tubers, Legumes, Livestock & Poultry</p></div></div>
+
+<footer>
+<p><span class="footer-red">© 2026 FarmLink Ghana</span> <span style="color:#FCD116">★</span> <span class="footer-yellow">Connecting farmers</span> <span class="footer-green">directly to buyers across Ghana</span></p>
+</footer>
+
+<script>
+// ===== DATA - Stored in Browser =====
+let users = JSON.parse(localStorage.getItem('fl_users')||'null');
+let products = JSON.parse(localStorage.getItem('fl_products')||'null');
+let orders = JSON.parse(localStorage.getItem('fl_orders')||'[]');
+let cart = JSON.parse(localStorage.getItem('fl_cart')||'[]');
+let currentUser = JSON.parse(localStorage.getItem('fl_current')||'null');
+let currentCat = '';
+
+if(!users){
+  users=[
+    {id:'1',fullName:'Admin FarmLink',email:'admin@farmlink.com',phone:'0240000000',location:'Accra',password:'123456',role:'admin'},
+    {id:'2',fullName:'Kwame Boateng (Farmer)',email:'farmer@test.com',phone:'0241234567',location:'Kasoa',password:'123456',role:'farmer'},
+    {id:'3',fullName:'Ama Mensah (Buyer)',email:'buyer@test.com',phone:'0247654321',location:'Madina, Accra',password:'123456',role:'buyer'}
+  ];
+  localStorage.setItem('fl_users',JSON.stringify(users));
+}
+if(!products){
+  products=[
+    {id:'p1',name:'Fresh Tomatoes',category:'Vegetables',price:25,unit:'per basket',quantity:120,description:'Freshly harvested red tomatoes from Madina farms. Perfect for stew and salads.',image:'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=800',farmerName:'Ama Mensah',location:'Madina, Accra',farmerId:'2'},
+    {id:'p2',name:'Ripe Plantain',category:'Fruits',price:30,unit:'per bunch',quantity:80,description:'Sweet ripe plantain, ideal for frying and boiling.',image:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800',farmerName:'Kwame Boateng',location:'Kasoa',farmerId:'2'},
+    {id:'p3',name:'Yellow Maize',category:'Grains',price:18,unit:'per kg',quantity:500,description:'Dried quality maize for kenkey, banku and animal feed.',image:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=800',farmerName:'Yaw Owusu',location:'Ejura, Ashanti',farmerId:'2'},
+    {id:'p4',name:'Yam Tubers',category:'Tubers',price:45,unit:'per tuber',quantity:60,description:'Fresh Pona yam, large tubers from Techiman.',image:'https://upload.wikimedia.org/wikipedia/commons/f/f3/Fresh_Yam%2C_in_Potiskum_Yobe_state.jpg',farmerName:'Abena Kusi',location:'Techiman',farmerId:'2'},
+    {id:'p5',name:'Garden Eggs',category:'Vegetables',price:12,unit:'per kg',quantity:90,description:'Fresh garden eggs for garden egg stew.',image:'https://upload.wikimedia.org/wikipedia/commons/0/05/Fresh_African_Garden_Eggs.jpg',farmerName:'Kofi Asante',location:'Koforidua',farmerId:'2'},
+    {id:'p6',name:'Fresh Tilapia',category:'Livestock and poultry',price:60,unit:'per kg',quantity:40,description:'Fresh tilapia from Akosombo, cleaned on request.',image:'https://upload.wikimedia.org/wikipedia/commons/8/83/Tilapia_Fish.jpg',farmerName:'Efo Yao',location:'Akosombo',farmerId:'2'},
+    {id:'p7',name:'Red Skin Groundnuts',category:'Legumes',price:22,unit:'per kg',quantity:200,description:'Fresh red-skin groundnuts, perfect for roasting, snacks and soup.',image:'https://aliveherbals.com/cdn/shop/files/red-skin-raw-peanuts_5000x.jpg?v=1741072624',farmerName:'Adwoa Darko',location:'Tamale',farmerId:'2'},
+    {id:'p8',name:'Oranges',category:'Fruits',price:15,unit:'per dozen',quantity:150,description:'Sweet juicy oranges from Akuapem hills.',image:'https://images.unsplash.com/photo-1547514701-42782101795e?w=800',farmerName:'Nana Yaw',location:'Akuapem',farmerId:'2'},
+    {id:'p9',name:'Fresh Mangoes',category:'Fruits',price:20,unit:'per basket',quantity:100,description:'Juicy ripe mangoes harvested at peak freshness.',image:'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=90',farmerName:'Ali Mohammed',location:'Tamale',farmerId:'2'},
+    {id:'p10',name:'Red Onions',category:'Vegetables',price:28,unit:'per bag',quantity:130,description:'Clean, firm red onions for homes and restaurants.',image:'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=900&q=90',farmerName:'Fatima Salifu',location:'Navrongo',farmerId:'2'},
+    {id:'p11',name:'Bell Peppers',category:'Vegetables',price:18,unit:'per bowl',quantity:95,description:'Fresh colourful peppers packed with flavour.',image:'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=900&q=90',farmerName:'Grace Mensah',location:'Nsawam',farmerId:'2'},
+    {id:'p12',name:'Sweet Potatoes',category:'Tubers',price:24,unit:'per bowl',quantity:110,description:'Naturally sweet and nutritious sweet potatoes.',image:'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=900&q=90',farmerName:'Joseph Nyarko',location:'Kintampo',farmerId:'2'},
+    {id:'p13',name:'Cassava',category:'Tubers',price:16,unit:'per bundle',quantity:180,description:'Fresh cassava from quality local farms.',image:'https://images.unsplash.com/photo-1590165482129-1ec5eaf8d3c2?auto=format&fit=crop&w=900&q=90',farmerName:'Akosua Owusu',location:'Mampong',farmerId:'2'},
+    {id:'p14',name:'Brown Beans',category:'Legumes',price:32,unit:'per kg',quantity:220,description:'Clean, nutritious brown beans ready for cooking.',image:'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=90',farmerName:'Ibrahim Saani',location:'Bolgatanga',farmerId:'2'},
+    {id:'p15',name:'Fresh Pawpaw',category:'Fruits',price:14,unit:'per piece',quantity:140,description:'Fresh ripe pawpaw, sweet and naturally refreshing.',image:'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?auto=format&fit=crop&w=900&q=90',farmerName:'Efua Amoah',location:'Winneba',farmerId:'2'},
+    {id:'p16',name:'Free-Range Eggs',category:'Livestock and poultry',price:35,unit:'per crate',quantity:75,description:'Fresh free-range eggs from healthy local poultry.',image:'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=900&q=90',farmerName:'Paul Mensah',location:'Tema',farmerId:'2'}
+  ];
+  localStorage.setItem('fl_products',JSON.stringify(products));
+}
+const demoProductImages={
+  p1:'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=800',
+  p2:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=800',
+  p3:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=800',
+  p4:'https://upload.wikimedia.org/wikipedia/commons/f/f3/Fresh_Yam%2C_in_Potiskum_Yobe_state.jpg',
+  p5:'https://upload.wikimedia.org/wikipedia/commons/0/05/Fresh_African_Garden_Eggs.jpg',
+  p6:'https://upload.wikimedia.org/wikipedia/commons/8/83/Tilapia_Fish.jpg',
+  p7:'https://aliveherbals.com/cdn/shop/files/red-skin-raw-peanuts_5000x.jpg?v=1741072624',
+  p8:'https://images.unsplash.com/photo-1547514701-42782101795e?w=800',
+  p9:'https://images.unsplash.com/photo-1553279768-865429fa0078?w=800',
+  p10:'https://images.unsplash.com/photo-1508747703725-719777637510?w=800',
+  p11:'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=800',
+  p12:'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=800',
+  p13:'https://images.unsplash.com/photo-1590165482129-1ec5eaf8d3c2?w=800',
+  p14:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800',
+  p15:'https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=800',
+  p16:'https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=800'
+};
+products.forEach(p=>{if(demoProductImages[p.id])p.image=demoProductImages[p.id]});
+localStorage.setItem('fl_products',JSON.stringify(products));
+function save(){localStorage.setItem('fl_users',JSON.stringify(users));localStorage.setItem('fl_products',JSON.stringify(products));localStorage.setItem('fl_orders',JSON.stringify(orders));localStorage.setItem('fl_cart',JSON.stringify(cart));localStorage.setItem('fl_current',JSON.stringify(currentUser));}
+function show(id){
+  const protectedViews=['market','cart','checkout','dash','productModal'];
+  if(protectedViews.includes(id)&&!currentUser){show('auth');return}
+  ['home','market','auth','cart','checkout','dash','about','productModal'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='market')renderProducts();if(id==='cart')renderCart();if(id==='dash')loadDash();if(id==='checkout'){document.getElementById('checkoutTotal').innerText=cartTotal();if(currentUser){c_name.value=currentUser.fullName;c_phone.value=currentUser.phone;c_loc.value=currentUser.location;}}window.scrollTo(0,0)
+}
+function toggleAuth(t){document.getElementById('loginBox').classList.toggle('hidden',t!=='login');document.getElementById('regBox').classList.toggle('hidden',t!=='reg')}
+function filterCat(cat,btn){currentCat=cat;document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderProducts();show('market')}
+function cartTotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0)}
+function updateCartUI(){document.getElementById('cartCount').innerText=cart.reduce((s,i)=>s+i.qty,0);save()}
+function getFiltered(){
+  let list=[...products];
+  const s=(document.getElementById('search')?.value||'').toLowerCase();
+  const c=document.getElementById('cat')?.value||currentCat;
+  const l=(document.getElementById('loc')?.value||'').toLowerCase();
+  if(s) list=list.filter(p=>p.name.toLowerCase().includes(s));
+  if(c) list=list.filter(p=>p.category===c);
+  if(l) list=list.filter(p=>p.location.toLowerCase().includes(l));
+  return list;
+}
+function cardHTML(p){return `<div class="card"><img src="${p.image}"><div class="card-body"><span class="badge">${p.category}</span><h3 style="margin:6px 0">${p.name}</h3><p class="muted">👨‍🌾 ${p.farmerName} • 📍 ${p.location}</p><p class="price">GH₵ ${p.price} <small style="font-weight:400">${p.unit}</small></p><p class="muted">Available: ${p.quantity}</p><div class="flex" style="margin-top:10px"><button class="btn btn-small" onclick='viewProduct("${p.id}")'>View Details</button><button class="btn btn-gold btn-small" onclick='addToCart("${p.id}")'>Add to Cart</button></div></div></div>`}
+function renderProducts(){
+  const list=getFiltered();
+  document.getElementById('products').innerHTML=list.map(cardHTML).join('')||'<p>No products found. Try another search.</p>';
+}
+function viewProduct(id){const p=products.find(x=>x.id===id);document.getElementById('productDetail').innerHTML=`<img src="${p.image}" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px"><h2 style="margin-top:10px">${p.name}</h2><p style="margin:8px 0">${p.description}</p><p class="price">GH₵ ${p.price} ${p.unit}</p><p>Farmer: ${p.farmerName} • ${p.location} • Available: ${p.quantity}</p><div class="flex" style="margin-top:12px"><button class="btn btn-gold" onclick='addToCart("${p.id}");show("cart")'>Add to Cart</button><button class="btn" onclick="show('market')">Continue Shopping</button></div>`;show('productModal')}
+function addToCart(id){const p=products.find(x=>x.id===id);const f=cart.find(i=>i.id===id);if(f)f.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});updateCartUI();alert(p.name+' added to cart ✅')}
+function renderCart(){document.getElementById('cartItems').innerHTML=cart.map((i,idx)=>`<div class="flex" style="justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0"><b>${i.name}</b><span>GH₵ ${i.price} x <button onclick="chg(${idx},-1)">-</button> ${i.qty} <button onclick="chg(${idx},1)">+</button> = GH₵ ${i.price*i.qty}</span><button class="btn btn-small" style="background:#c00" onclick="rem(${idx})">Remove</button></div>`).join('')||'Cart is empty. Go to Marketplace to add products.';document.getElementById('cartTotal').innerText=cartTotal()}
+function chg(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCartUI();renderCart()}
+function rem(i){cart.splice(i,1);updateCartUI();renderCart()}
+function register(){
+  const name=r_name.value.trim(),email=r_email.value.trim(),phone=r_phone.value.trim(),location=r_loc.value.trim(),pass=r_pass.value,pass2=r_pass2.value,role=r_role.value;
+  const msg=document.getElementById('authMsg');
+  if(!name||(!email&&!phone)||!location||!pass||!pass2){msg.innerText='Please fill in every field and provide email or phone number.';return}
+  if(phone&&!/^\d{9,15}$/.test(phone)){msg.innerText='Phone number must contain 9 to 15 numeric digits.';return}
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.innerText='Please enter a valid email address.';return}
+  if(pass.length<6){msg.innerText='Password must be at least 6 characters.';return}
+  if(pass!==pass2){msg.innerText='Passwords do not match.';return}
+  const normalizedEmail=email.toLowerCase(),normalizedPhone=phone;
+  const duplicate=users.some(function(u){
+    if(normalizedEmail&&u.email && u.email.toLowerCase()===normalizedEmail)return true;
+    if(normalizedPhone&&u.phone===normalizedPhone)return true;
+    return false;
+  });
+  if(duplicate){msg.innerText='An account with this email or phone number already exists.';return}
+  const user={id:'u'+Date.now(),fullName:name,email:normalizedEmail,phone:normalizedPhone,location,password:pass,role};
+  users.push(user);save();currentUser=user;save();updateAuthUI();msg.style.color='#1F7A45';msg.innerText='Account created successfully!';setTimeout(()=>show('dash'),500);
+}
+function login(){
+  const loginValue=l_login.value.trim().toLowerCase(),pass=l_pass.value;
+  const user=users.find(function(u){
+    const identityMatches=(u.email||'').toLowerCase()===loginValue||u.phone===loginValue;
+    return identityMatches&&u.password===pass;
+  });
+  const msg=document.getElementById('authMsg');
+  if(!user){msg.style.color='#c00';msg.innerText='Invalid email or phone number and password.';return}
+  currentUser=user;save();updateAuthUI();msg.style.color='#1F7A45';msg.innerText='Login successful!';setTimeout(()=>show('dash'),300);
+}
+function logout(){currentUser=null;save();updateAuthUI();show('home')}
+function updateAuthUI(){
+  document.getElementById('authLinks').classList.toggle('hidden',!!currentUser);
+  document.getElementById('logoutLink').classList.toggle('hidden',!currentUser);
+  document.getElementById('appLinks').classList.toggle('hidden',!currentUser);
+}
+function placeOrder(){
+  if(!cart.length){document.getElementById('orderMsg').innerText='Your cart is empty.';return}
+  if(!c_name.value.trim()||!c_phone.value.trim()||!c_loc.value.trim()||!c_addr.value.trim()){document.getElementById('orderMsg').innerText='Please complete all checkout fields.';return}
+  if(!/^\d{9,15}$/.test(c_phone.value.trim())){document.getElementById('orderMsg').innerText='Phone number must contain 9 to 15 numeric digits.';return}
+  const orderReference='FL-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);
+  const order={id:orderReference,reference:orderReference,buyerId:currentUser?.id||null,buyerName:c_name.value.trim(),phone:c_phone.value.trim(),location:c_loc.value.trim(),address:c_addr.value.trim(),payment:c_pay.value,items:cart.map(i=>({...i})),total:cartTotal(),status:'Pending',date:new Date().toLocaleString()};
+  orders.push(order);
+  cart=[];save();updateCartUI();renderCart();
+  document.getElementById('orderMsg').style.color='#1F7A45';document.getElementById('orderMsg').innerHTML='Order placed successfully!<br><b>Reference: '+order.reference+'</b><br>Status: <b>'+order.status+'</b>';
+}
+function loadDash(){
+  if(!currentUser){show('auth');return}
+  document.getElementById('dashTitle').innerText=currentUser.role==='admin'?'Admin Dashboard':currentUser.role==='farmer'?'Farmer Dashboard':'Buyer Dashboard';
+  document.getElementById('dashUser').innerText='Welcome, '+currentUser.fullName;
+  document.getElementById('prof_name').value=currentUser.fullName||'';
+  document.getElementById('prof_phone').value=currentUser.phone||'';
+  document.getElementById('prof_loc').value=currentUser.location||'';
+  document.getElementById('prof_role').innerText=currentUser.role;
+  document.getElementById('buyerDash').classList.toggle('hidden',currentUser.role==='farmer'||currentUser.role==='admin');
+  document.getElementById('farmerDash').classList.toggle('hidden',currentUser.role!=='farmer');
+  document.getElementById('adminStats').classList.toggle('hidden',currentUser.role!=='admin');
+  renderOrders();renderListings();renderAdminStats();
+}
+function renderOrders(){
+  const mine=orders.filter(o=>o.buyerId===currentUser?.id||(currentUser?.role==='admin')||(currentUser?.role==='buyer'&&o.phone===currentUser.phone));
+  document.getElementById('myOrders').innerHTML=mine.length?mine.map(o=>{
+    const reference=o.reference||o.id;
+    const status=o.status||'Pending';
+    const statusControls=currentUser?.role==='admin'?`<select onchange="updateOrderStatus('${o.id}',this.value)" style="max-width:180px;margin-top:8px"><option${status==='Pending'?' selected':''}>Pending</option><option${status==='Confirmed'?' selected':''}>Confirmed</option><option${status==='In Transit'?' selected':''}>In Transit</option><option${status==='Delivered'?' selected':''}>Delivered</option><option${status==='Cancelled'?' selected':''}>Cancelled</option></select>`:'';
+    return `<div class="box"><p><b>Reference:</b> ${reference}</p><span class="badge" style="float:right">${status}</span><p>${o.items.map(i=>i.name+' x '+i.qty).join(', ')}</p><p>Total: GH₵ ${o.total} • ${o.date}</p>${statusControls}</div>`;
+  }).join(''):'<p class="muted">No orders yet.</p>';
+  if(currentUser?.role==='farmer'){
+    const incoming=orders.filter(o=>o.items.some(i=>products.find(p=>p.id===i.id)?.farmerId===currentUser.id));
+    document.getElementById('farmerOrders').innerHTML=incoming.length?incoming.map(o=>{
+      const reference=o.reference||o.id;
+      return `<div class="box"><b>Reference: ${reference}</b> • ${o.buyerName}<br><span class="muted">${o.location} • ${o.payment}</span><select onchange="updateOrderStatus('${o.id}',this.value)" style="max-width:180px;margin-top:8px"><option${o.status==='Pending'?' selected':''}>Pending</option><option${o.status==='Confirmed'?' selected':''}>Confirmed</option><option${o.status==='In Transit'?' selected':''}>In Transit</option><option${o.status==='Delivered'?' selected':''}>Delivered</option><option${o.status==='Cancelled'?' selected':''}>Cancelled</option></select></div>`;
+    }).join(''):'<p class="muted">No incoming orders.</p>';
+  }
+}
+function updateOrderStatus(orderId,newStatus){
+  const order=orders.find(o=>o.id===orderId);
+  if(!order)return;
+  order.status=newStatus;
+  save();renderOrders();
+}
+function renderListings(){
+  if(currentUser?.role!=='farmer')return;
+  const mine=products.filter(p=>p.farmerId===currentUser.id);
+  document.getElementById('myListings').innerHTML=mine.length?mine.map(p=>`<div class="box flex" style="justify-content:space-between"><div><b>${p.name}</b><br><span class="muted">GH₵ ${p.price} ${p.unit} • Qty: ${p.quantity}</span></div><button class="btn btn-small" style="background:#c00" onclick="deleteProduct('${p.id}')">Delete</button></div>`).join(''):'<p class="muted">You have no listings yet.</p>';
+}
+function renderAdminStats(){
+  if(currentUser?.role!=='admin')return;
+  document.getElementById('adminStats').innerHTML=`<div class="stat"><span>Users</span><br><b>${users.length}</b></div><div class="stat"><span>Products</span><br><b>${products.length}</b></div><div class="stat"><span>Orders</span><br><b>${orders.length}</b></div><div class="stat"><span>Cart Value</span><br><b>GH₵ ${cartTotal()}</b></div>`;
+}
+function updateProfile(){
+  if(!currentUser)return;
+  const phone=prof_phone.value.trim();
+  if(!/^\d{9,15}$/.test(phone)){alert('Phone number must contain 9 to 15 numeric digits.');return}
+  currentUser.fullName=prof_name.value.trim();currentUser.phone=phone;currentUser.location=prof_loc.value.trim();
+  const index=users.findIndex(u=>u.id===currentUser.id);if(index>=0)users[index]={...currentUser};
+  save();loadDash();alert('Profile updated successfully ✅');
+}
+function addProduct(){
+  if(!currentUser||currentUser.role!=='farmer')return;
+  const name=p_name.value.trim(),cat=p_cat.value,price=Number(p_price.value),unit=p_unit.value.trim(),quantity=Number(p_qty.value),description=p_desc.value.trim(),image=p_img.value||'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800';
+  if(!name||!price||!unit||quantity<0||!description){alert('Please complete all product fields.');return}
+  products.push({id:'p'+Date.now(),name,category:cat,price,unit,quantity,description,image,farmerName:currentUser.fullName,location:currentUser.location,farmerId:currentUser.id});
+  save();renderListings();renderProducts();
+  p_name.value='';p_price.value='';p_unit.value='';p_qty.value='';p_desc.value='';p_img.value='';p_preview.style.display='none';
+  alert('Product added successfully ✅');
+}
+function deleteProduct(id){if(confirm('Delete this product?')){products=products.filter(p=>p.id!==id);save();renderListings();renderProducts()}}
+document.getElementById('p_img_file').addEventListener('change',function(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();reader.onload=function(ev){p_img.value=ev.target.result;p_preview.src=ev.target.result;p_preview.style.display='block'};reader.readAsDataURL(file);
+});
+updateAuthUI();updateCartUI();renderProducts();
+</script>
+</body>
+</html>
